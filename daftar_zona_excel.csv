@@ -1,0 +1,27 @@
+kolom_excel,kode_zona,nama_zona
+3,PS,Perlindungan Setempat
+4,RTH-2,Taman Kota
+5,RTH-3,Taman Kecamatan
+6,RTH-4,Taman Kelurahan
+7,RTH-7,Pemakaman
+8,CB,Cagar Budaya
+9,BA,Badan Air
+10,P-1,Tanaman Pangan
+11,P-3,Perkebunan
+12,PTL,Pembangkitan Tenaga Listrik
+13,R-2,Perumahan Kepadatan Tinggi
+14,R-3,Perumahan Kepadatan Sedang
+15,R-4,Perumahan Kepadatan Rendah
+16,SPU-1,SPU Skala Kota
+17,SPU-2,SPU Skala Kecamatan
+18,SPU-3,SPU Skala Kelurahan
+19,SPU-4,SPU Skala RW
+20,C-1,Campuran
+21,K-1,Perdagangan dan Jasa Skala Kota
+22,K-2,Perdagangan dan Jasa Skala WP
+23,K-3,Perdagangan dan Jasa Skala SWP
+24,KT,Perkantoran
+25,PL-6,Pergudangan
+26,TR,Transportasi
+27,HK,Pertahanan dan Keamanan
+28,BJ,Badan Jalan

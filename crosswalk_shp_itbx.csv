@@ -1,0 +1,24 @@
+nama_objek,kode_zona,status_pemetaan,jumlah_fitur_pola_ruang,jumlah_fitur_blok
+Badan Air,BA,terpetakan,1,8
+Badan Jalan,BJ,terpetakan,1,8
+Cagar Budaya,CB,terpetakan,1,1
+Jalur Hijau,,perlu_validasi,1,2
+Pemakaman,RTH-7,terpetakan,1,2
+Pembangkitan Tenaga Listrik,PTL,terpetakan,1,1
+Perdagangan dan Jasa Skala Kota,K-1,terpetakan,1,3
+Perdagangan dan Jasa Skala SWP,K-3,terpetakan,1,5
+Perdagangan dan Jasa Skala WP,K-2,terpetakan,1,3
+Perkantoran,KT,terpetakan,1,5
+Perkebunan,P-3,terpetakan,1,3
+Perlindungan Setempat,PS,terpetakan,1,8
+Pertahanan dan Keamanan,HK,terpetakan,1,2
+Perumahan Kepadatan Rendah,R-4,terpetakan,1,8
+Perumahan Kepadatan Sedang,R-3,terpetakan,1,6
+Perumahan Kepadatan Tinggi,R-2,terpetakan,1,6
+SPU Skala Kecamatan,SPU-2,terpetakan,1,5
+SPU Skala Kelurahan,SPU-3,terpetakan,1,6
+SPU Skala Kota,SPU-1,terpetakan,1,1
+SPU Skala RW,SPU-4,terpetakan,1,9
+Taman Kota,RTH-2,terpetakan,1,1
+Tanaman Pangan,P-1,terpetakan,1,3
+Transportasi,TR,terpetakan,1,2
