@@ -81,6 +81,8 @@ const ZCOL={"BA":"#97DBF2","BJ":"#8A8A8A","CB":"#9B6B43","PS":"#05D7D7","RTH-2":
 const SCOL={"I":"#229653","T":"#E7B52D","B":"#E88735","B+T":"#8D65C5","X":"#D84C4C","NONE":"#9BA6B2"};
 const map=L.map('map',{preferCanvas:true,zoomControl:true}).setView([(BOUNDS[1]+BOUNDS[3])/2,(BOUNDS[0]+BOUNDS[2])/2],13);
 let imagery=L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,attribution:'Tiles &copy; Esri — Source: Esri, Maxar, Earthstar Geographics'}).addTo(map);
+let osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'});
+L.control.layers({'Citra Satelit (Esri)':imagery,'OpenStreetMap':osm},null,{collapsed:true,position:'topright'}).addTo(map);
 let mode='zone',selected=null,activeFilter=null,selectedFeature=null,zoneCategory='I',leafletLayer=null,googleMap=null,googleData=null,googleLoaded=false;
 function statusOf(code){return selected?MATRIX[code+'|'+selected.KBLI]||null:null;}
 function colorFor(p){if(mode==='zone')return ZCOL[p.KODSZN]||ZCOL[p.KODZON]||'#C6CCD2';let e=statusOf(p.KODSZN);let s=e?e.kategori:'NONE';if(activeFilter&&s!==activeFilter)return '#DDE1E6';return SCOL[s]||SCOL.NONE;}
