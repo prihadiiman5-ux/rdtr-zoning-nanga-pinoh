@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>WebGIS RDTR Nanga Pinoh</title>
-<meta name="description" content="WebGIS versi uji RDTR Kawasan Perkotaan Nanga Pinoh, Kabupaten Melawi: pola ruang, struktur ruang, peraturan zonasi (ITBX dan KBLI), ketentuan khusus, dan indikasi program.">
+<title>WebGIS RDTR Kawasan Perkotaan Nanga Pinoh</title>
 <meta property="og:title" content="WebGIS RDTR Kawasan Perkotaan Nanga Pinoh">
-<meta property="og:description" content="Cek zona, kegiatan yang diizinkan (KBLI), dan indikasi program pembangunan di peta. Versi uji.">
-<meta property="og:image" content="https://prihadiiman5-ux.github.io/webgis-nanga-pinoh/cover.jpg">
-<meta property="og:url" content="https://prihadiiman5-ux.github.io/webgis-nanga-pinoh/">
+<meta property="og:image" content="https://prihadiiman5-ux.github.io/rdtr-zoning-nanga-pinoh/cover.jpg">
+<meta property="og:description" content="Cek zona, kegiatan yang diizinkan (KBLI), dan indikasi program pembangunan di peta. Kabupaten Melawi, Kalimantan Barat. Versi uji.">
+<meta property="og:url" content="https://prihadiiman5-ux.github.io/rdtr-zoning-nanga-pinoh/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="WebGIS RDTR Kawasan Perkotaan Nanga Pinoh, Kabupaten Melawi, Kalimantan Barat: pola ruang, peraturan zonasi (ITBX dan KBLI 2025), ketentuan khusus, rencana struktur ruang, dan indikasi program. Klik peta atau ketik alamat untuk melihat kegiatan yang boleh, intensitas bangunan, prasarana di sekitar, dan program yang direncanakan. Nama lain: zoning regulation, pra-KKPR, kesesuaian ruang, peta RDTR.">
+<meta name="description" content="WebGIS RDTR Kawasan Perkotaan Nanga Pinoh, Kabupaten Melawi, Kalimantan Barat: pola ruang, peraturan zonasi (ITBX dan KBLI 2025), ketentuan khusus, rencana struktur ruang, dan indikasi program. Klik peta atau ketik alamat untuk melihat kegiatan yang boleh, intensitas bangunan, prasarana di sekitar, dan program yang direncanakan. Nama lain: zoning regulation, pra-KKPR, kesesuaian ruang, peta RDTR.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Open+Sans:wdth,wght@75..100,400..800&display=swap">
 <link rel="stylesheet" href="data/leaflet.css">
 <style>
@@ -40,7 +39,7 @@ input[type=checkbox]{width:18px;height:18px;margin:0;accent-color:var(--teal);fl
 /* Halaman A dan panel layer */
 .sk{width:0!important;height:0!important}.sk span small{display:block;font-size:.8em;font-weight:600}.sk.kr span{transform:translate(-100%,-50%)!important;text-align:right!important}.sk.kna span{margin-left:10px}
 .ikn svg{display:block;width:30px;height:30px;padding:4px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 1px 4px #0006}
-#leg:empty{display:none!important}.sekitar .leaflet-tile-pane{opacity:.55}.sekitar .lb,.sekitar .nblk,.sekitar .nswp{display:none!important}
+#leg:empty{display:none!important}.sekitar .leaflet-tile-pane{opacity:.9}.sekitar .lb,.sekitar .nblk,.sekitar .nswp{display:none!important}
 #jcr{position:absolute;left:10px;top:10px;z-index:900;background:#0E2A3F;color:#fff;font-weight:700;font-size:13px;border-radius:6px;padding:5px 11px}#jcr[hidden]{display:none}
 .ply{display:flex;flex-direction:column;gap:3px;margin-bottom:8px;font-size:12px}.ply>b{margin-top:7px;font-size:12.5px}.ply .m{margin:0}.ply label b{font-size:12.5px}.ply>label{margin-top:7px}
 .ply details{border-top:1px solid var(--line)}.ply summary{cursor:pointer;font-weight:700;min-height:28px;display:flex;align-items:center;gap:6px;list-style:none}.ply summary::before{content:"▸";width:10px}.ply details[open]>summary::before{content:"▾"}.ply summary::-webkit-details-marker{display:none}.ply summary i{font-style:normal;background:var(--teal);color:#fff;border-radius:9px;padding:0 7px;font-size:11px}
@@ -323,10 +322,10 @@ let GOOGLE_KEY = ''; try { GOOGLE_KEY = GOOGLE_KEY || localStorage.getItem('rdtr
 // Peta latar yang tertanam di aplikasi (tetap tampil tanpa internet)
 // Tiap peta terdiri atas beberapa gambar: [berkas, batas, tampil mulai zoom]
 const TANAM = {
-  osm:{at:'© OpenStreetMap contributors', g:[['osm12', [[-0.497762, 111.447536], [-0.20946, 111.969386]], 9.9], ['osm', [[-0.406933, 111.700116], [-0.300934, 111.80432]], 12.4]]},
+  osm:{at:'© OpenStreetMap contributors', g:[['osm9', [[-1.570195, 110.21844], [0.901495, 113.184749]], 0], ['osm10', [[-0.960606, 111.009456], [0.27531, 112.49261]], 9.2], ['osm12', [[-0.497762, 111.447536], [-0.20946, 111.969386]], 10.7], ['osm', [[-0.406933, 111.700116], [-0.300934, 111.80432]], 12.4]]},
   satelit:{at:'Sentinel-2 cloudless 2016 oleh EOX, data Copernicus (kontras dipertajam)', g:[['sat12', [[-0.531795, 111.48452], [-0.179663, 112.016323]], 0], ['satelit', [[-0.436936, 111.696073], [-0.293164, 111.804769]], 11.5]]}};
 // Peta tidak bisa digeser atau diperkecil melewati batas ini, supaya latarnya selalu penuh
-const REGB = [[-1.7, 110.2], [.95, 113.2]]; // jangkauan peta kedudukan di halaman A
+const REGB = [[-1.570195, 110.21844], [0.901495, 113.184749]]; // jangkauan peta kedudukan di halaman A
 const BATAS = [[-0.4970, 111.4480], [-0.2100, 111.9690]];
 const LOKAL = true;               // true: berkas mandiri / server sendiri; false: halaman di claude.ai
 const $ = (i) => document.getElementById(i);
@@ -793,7 +792,7 @@ function tutupO() { if (jendelaO) map.closePopup(jendelaO); }
 function bukaJ(ll, e) { jendelaO = L.popup({maxWidth:Math.min(310, map.getSize().x - 46), minWidth:Math.min(250, map.getSize().x - 46), maxHeight:Math.min(innerWidth <= 640 ? 330 : 460, map.getSize().y - 90), autoPanPadding:[8, 10]}).setLatLng(ll).setContent(e).on('remove', () => { $('map').classList.remove('adaO'); if (dipilih) { dipilih.remove(); dipilih = null; } }).openOn(map); $('map').classList.add('adaO'); }
 function klikO(ll, h = [...cariO(ll), ...cariX(ll)]) { tutupO(); if (!h.length) return false; daftarO = h; noO = 0; tandaiO(); bukaJ(ll, isiO()); return true; }
 // Klik layer lain yang tampil: RTRW Provinsi, KKOP, KKPR, RDTR Kijing, desa, ketentuan khusus, zona, dan blok
-let XG = null;
+let XG = null, XP = null;
 const JK = {PKN:'Pusat Kegiatan Nasional', PKW:'Pusat Kegiatan Wilayah', PKSN:'Pusat Kegiatan Strategis Nasional', PKL:'Pusat Kegiatan Lokal'}, SRT = ['Sumber', 'RTRW Provinsi Kalimantan Barat 2024–2043'];
 const GRT = {rtk:['kol', 'Jalan kolektor primer', '16,68 km', ''], rkr:['kor', 'Rencana jalan kolektor primer', 'Tidak melintasi WP', ''], rtt:['tol', 'Rencana jalan tol Tanjung–Tebelian', 'Tidak melintasi WP', ''], rtr:['ka', 'Rencana jalur kereta api antarkota', 'Tidak melintasi WP', ''], sng:['sng', 'Alur pelayaran sungai', '19,8 km', '']};
 const kena_ = (G, y, x) => G.filter((p) => inR(y, x, p[0]) && !p.slice(1).some((h) => inR(y, x, h)));
@@ -823,6 +822,7 @@ function cariX(ll, ringan) {
   const bd = [], tamb = (G, o) => { const p = kena_(G, y, x); if (p.length) bd.push({x:1, A:p, ...o}); };
   kenaKH(y, x).filter((q) => S.kh[q.k] && !S.kx[q.k + '|' + (KS[q.k] ? q.s : '')]).sort((u, v) => KH_KETAT.indexOf(u.k) - KH_KETAT.indexOf(v.k)).forEach((q) => bd.push(itemKH(q, ll)));
   if (on('kkw') && !bd.some((q) => q.kh === 'kkop')) kenaKH(y, x).filter((q) => q.k === 'kkop').sort((u, v) => u.s < v.s ? -1 : 1).slice(0, 1).forEach((q) => { const w = itemKH(q, ll); bd.push({...w, t:'KKOP ' + q.s, n:q.n}); });
+  if (on('rpr')) { XP = XP || RPR.map((q) => [q, q.g.map((p) => p.map(dec))]); XP.forEach(([q, G]) => { const p = kena_(G, y, x); if (p.length) bd.push({x:1, t:q.n, n:'Pola ruang RTRW Provinsi', A:p, br:[['Luas di WP', q.a ? fmt(q.a, 1) + ' ha' : 'Tidak ada di WP'], ['Skala', '1:250.000'], SRT, kordX(ll)]}); }); }
   if (on('desa')) X.desa.forEach(([q, G]) => tamb(G, {t:'Desa ' + q.n, n:'Kecamatan ' + q.k, br:[['Luas di WP', fmt((M.desa.find((v) => v.n === q.n) || {}).a, 1) + ' ha'], ['Blok', [...new Set(Z.filter((z) => z.d === q.n).map((z) => z.b))].sort().join(', ')], kordX(ll)]}));
   const z = cari(y, x); if (A && z && (S.ex.zona || nyalaA('zona') || tema())) bd.push({x:1, t:`${z.z} ${nz(z.z)}`, n:LINDUNG.includes(z.z) ? 'Zona lindung' : 'Zona budi daya', A:z.G, br:[['Luas bidang', fmt(z.a, 2) + ' ha'], ['Blok', z.b], ['Desa', z.d], kordX(ll)]});
   if (A || bd.length) { const b = itemBlok(ll); if (b) bd.push(b); }
@@ -851,9 +851,10 @@ function klikBlok(ll) {
   dipilih = L.layerGroup([['#10263B', 5], ['#FFD400', 2.5]].map(([c, g]) => L.polygon(b.g.map((p) => p.map(dec)), {renderer:sorotR(), interactive:false, fill:false, color:c, weight:g}))).addTo(map); bukaJ(ll, e);
 }
 // Klik bidang di Rencana Pola Ruang
+const rtrwDi = (y, x) => { XP = XP || RPR.map((q) => [q, q.g.map((p) => p.map(dec))]); const h = XP.filter(([, G]) => kena_(G, y, x).length)[0]; return h ? h[0].n : 'Tidak ada data'; };
 function klikPola(ll) {
   const z = cari(ll.lat, ll.lng); tutupO(); if (!z || !S.on[z.z]) return false; const d = INT[z.z], h = hitZona(z.z), n = ITBX.length, kh = [...new Set(kenaKH(ll.lat, ll.lng).filter((q) => q.k !== 'sbd').map((q) => KH.find((w) => w[0] === q.k)[1] + (q.k === 'banjir' ? ' kelas ' + q.s.toLowerCase() : '')))], e = document.createElement('div'), semua = bidangZ(z.z), tot = semua.reduce((t, q) => t + q.a, 0);
-  const br = [['Kelompok', LINDUNG.includes(z.z) ? 'Zona lindung' : 'Zona budi daya'], z.r && ['Nama', z.r], ['Luas bidang', fmt(z.a, 2) + ' ha'], ['Luas zona di WP', `${fmt(tot, 1)} ha, ${fmt(semua.length)} bidang`], ['Blok', `${z.b} (SWP ${z.b.slice(0, 3)})`], ['Desa', z.d], ['Kecamatan', z.k], ['Ketentuan khusus', kh.length ? kh.join('; ') : 'Tidak ada di titik ini'], ['Koordinat', [ll.lat, ll.lng].map((v) => v.toFixed(5).replace('.', ',')).join('; ')]].filter(Boolean);
+  const br = [['Kelompok', LINDUNG.includes(z.z) ? 'Zona lindung' : 'Zona budi daya'], z.r && ['Nama', z.r], ['Luas bidang', fmt(z.a, 2) + ' ha'], ['Luas zona di WP', `${fmt(tot, 1)} ha, ${fmt(semua.length)} bidang`], ['Blok', `${z.b} (SWP ${z.b.slice(0, 3)})`], ['Desa', z.d], ['Kecamatan', z.k], RPR && ['Di RTRW Provinsi', rtrwDi(ll.lat, ll.lng)], ['Ketentuan khusus', kh.length ? kh.join('; ') : 'Tidak ada di titik ini'], ['Koordinat', [ll.lat, ll.lng].map((v) => v.toFixed(5).replace('.', ',')).join('; ')]].filter(Boolean);
   e.className = 'atr'; e.innerHTML = `<div class="aj"><b>${z.z} ${esc(nz(z.z))}</b></div><table>${br.map(([a, v]) => `<tr><th>${a}</th><td>${esc(v)}</td></tr>`).join('')}</table><b class="at">Intensitas (draf Buku Rencana)</b>${d ? `<table><tr><th>KDB maks</th><td>${d[0]}%</td></tr><tr><th>KLB maks</th><td>${fmt(d[1], 2)}</td></tr><tr><th>KDH min</th><td>${d[2]}%</td></tr><tr><th>Tinggi maks</th><td>${d[3]} m</td></tr></table>` : '<div>Tidak diatur untuk zona ini.</div>'}<b class="at">Kegiatan (KBLI)</b><table>${[['Diizinkan (I)', h.I], ['Terbatas/bersyarat', h.T + h.B + h.TB], ['Tidak diizinkan (X)', h.X]].map(([a, v]) => `<tr><th>${a}</th><td>${fmt(v)} (${fmt(v / n * 100, 1)}%)</td></tr>`).join('')}</table><button class="ag">Buka peraturan zona ${z.z}</button>`;
   e.addEventListener('click', (v) => { if (!v.target.closest('button')) return; v.stopPropagation(); tutupO(); S.tab = 'pz'; S.pz = z.z; S.nz = semua.indexOf(z); render(); $('panel').scrollTop = 0; });
   dipilih = L.layerGroup([['#10263B', 6], ['#FFD400', 3]].map(([c, w]) => L.polygon(z.G, {renderer:sorotR(), interactive:false, fill:false, color:c, weight:w}))).addTo(map); bukaJ(ll, e); return true;
@@ -1525,7 +1526,7 @@ const KPKH = {banjir:50, karhutla:50, lp2b:55, sutt:60, bonus:55, evakuasi:75, s
 const kpk = (id, d) => (S.kp[id] ?? d) / 100;
 const warnaJ = (k) => JL[k][0];
 // Bidang tambahan menutup tema utama, jadi tema utama menipis ke 35%
-const adaBidang = () => KH_URUT.some((k) => S.kh[k]) || !!S.ex.kkl || !!S.ex.kkpr || (!!S.ex.swp && S.tab !== 'struk');
+const adaBidang = () => KH_URUT.some((k) => S.kh[k]) || !!S.ex.kkl || !!S.ex.rpr || (!!S.ex.swp && S.tab !== 'struk');
 const pekat = () => S.op / 100 * (adaBidang() ? .35 : 1);
 // Pindah lewat menu melepas titik, zona, blok, dan program yang sedang dipilih
 function lepasPilih() { S.pt = S.p = S.ac = null; S.zp = S.fb = S.kira = S.msg = S.addr = S.link = S.pdk = S.q = ''; S.nz = -1; S.pz = 'R-2'; S.dd = S.buka = false; S.ai = null; S.kc = S.ka = ''; Object.assign(S.pg, {id:'', b:'', v:'', q:'', kel:'', dn:'', t:-1, semua:false, sd:false}); gambarTitik(); }
@@ -1544,7 +1545,7 @@ function katalog() {
   g.push(['trans', 'Transportasi', [...Object.keys(JL).map((k) => ['jn:' + k, namaK(k), swGaris(warnaJ(k), JL[k][1], JL[k][2])]), ...pr('tr')]]);
   g.push(['pras', 'Prasarana', Object.keys(PRG).filter((k) => k !== 'tr').flatMap((k) => [[null, PRG[k]], ...pr(k)])]);
   g.push(['kh', 'Ketentuan khusus', [...KH.map((q) => ['kh:' + q[0], q[1].replace('Rawan kebakaran hutan dan lahan', 'Rawan karhutla'), KS[q[0]] ? kotakW(Object.values(KS[q[0]])[1]) : swK(q[3], q[0]), 1]), ...(KKOP ? [['kkl', 'KKOP lengkap, enam zona', kotakW('#C2459A'), 1]] : [])]]);
-  if (RTR) g.push(['rtrw', 'RTRW Provinsi', [['rtp', 'Pusat kota (PKW, PKL)', kotakW('#4B2FA0', 'border-radius:50%;width:12px;height:12px')], ['rtk', 'Jalan kolektor primer', swGaris('#7A3FB0', 1.6)], ['rkr', 'Rencana kolektor primer', swGaris('#7A3FB0', 1.6, '4 3')], ['rtt', 'Rencana jalan tol', swGaris('#D6006C', 3)], ['rtr', 'Rencana kereta api', swGaris('#111', 2.4, '6 4')], ['sng', 'Alur pelayaran sungai', swGaris('#2F7FC1', 2.6)], ['rts', 'Pelabuhan, terminal, dan bandara', kotakW('#0B57A4', 'border-radius:50%;width:12px;height:12px')]]]);
+  if (RTR) g.push(['rtrw', 'RTRW Provinsi', [...(RPR ? [['rpr', 'Pola ruang RTRW', kotakW('linear-gradient(90deg,#F39C2D 34%,#F2E37C 34% 67%,#2F7D32 67%)'), 1]] : []), ['rtp', 'Pusat kota (PKW, PKL)', kotakW('#4B2FA0', 'border-radius:50%;width:12px;height:12px')], ['rtk', 'Jalan kolektor primer', swGaris('#7A3FB0', 1.6)], ['rkr', 'Rencana kolektor primer', swGaris('#7A3FB0', 1.6, '4 3')], ['rtt', 'Rencana jalan tol', swGaris('#D6006C', 3)], ['rtr', 'Rencana kereta api', swGaris('#111', 2.4, '6 4')], ['sng', 'Alur pelayaran sungai', swGaris('#2F7FC1', 2.6)], ['rts', 'Pelabuhan, terminal, dan bandara', kotakW('#0B57A4', 'border-radius:50%;width:12px;height:12px')]]]);
   return g;
 }
 const bawaan = (id) => { if (sr()) return bawaA(id); const p = PKK[S.tab] || {}, [g, k] = id.split(':'); return g === 'wl' || g === 'jn' && (p.jn || []).includes(k) || g === 'pn' && (p.pn || []).includes(k); };
@@ -1552,7 +1553,8 @@ function panelLayer() {
   const kt = katalog(), semua = kt.flatMap((g) => g[2]).filter((q) => q[0]), akt = semua.filter((q) => baca_(q[0]) && !bawaan(q[0])), mati = semua.filter((q) => !baca_(q[0]) && bawaan(q[0])).length, ubah = akt.length || mati || tema() !== (PKK[S.tab].tm || '') || S.op !== 100 || S.kt !== 100;
   const brs = ([id, n, w]) => id === null ? `<b class="jd">${n}</b>` : `<label class="lr${id ? '' : ' mt'}"><input type="checkbox" id="tl_${id.replace(/\W/g, '_')}" data-tl="${id}" ${id && baca_(id) ? 'checked' : ''} ${id ? '' : 'disabled'}>${w}<span class="ln">${n}</span></label>`;
   return `<div class="ply"><b>Layer pokok</b><p class="m">${PKK[S.tab].t}.</p>
-${akt.length ? `<b>Layer tambahan</b>${akt.map(([id, n, w, bd]) => `<div class="chp"><div>${w}<span>${n}</span><button data-a="lepas" data-v="${id}" aria-label="Matikan ${esc(n)}">×</button></div>${bd ? `<input type="range" min="0" max="100" data-kp="${id}" value="${Math.round(kpk(id, id === 'kkl' || id === 'kkpr' ? 60 : KPKH[id.slice(3)]) * 100)}" aria-label="Kepekatan ${esc(n)}">` : ''}</div>`).join('')}` : ''}
+${akt.length ? `<b>Layer tambahan</b>${akt.map(([id, n, w, bd]) => `<div class="chp"><div>${w}<span>${n}</span><button data-a="lepas" data-v="${id}" aria-label="Matikan ${esc(n)}">×</button></div>${bd ? `<input type="range" min="0" max="100" data-kp="${id}" value="${Math.round(kpk(id, id === 'kkl' ? 60 : id === 'rpr' ? 70 : KPKH[id.slice(3)]) * 100)}" aria-label="Kepekatan ${esc(n)}">` : ''}</div>`).join('')}` : ''}
+${S.ex.rpr && RPR ? `<div style="margin:2px 0 8px"><b class="jd">Pola ruang RTRW Provinsi</b>${RPR.filter((q) => q.g.length && (sr() || q.a)).map((q) => `<div class="lr" style="cursor:default">${kotakW(q.c)}<span class="ln">${q.n}${q.a ? ` <span class="m num">${fmt(q.a, 1)} ha di WP</span>` : ''}</span></div>`).join('')}<p class="m">Skala 1:250.000, jadi batasnya tidak persis sama dengan RDTR.</p></div>` : ''}
 <button class="kmb" data-a="pokok" ${ubah ? '' : 'disabled'}>Kembali ke pokok</button>
 <b>Tambah layer</b>${kt.map(([k, n, a]) => { const c = a.filter((q) => q[0] && baca_(q[0]) && !bawaan(q[0])).length; return `<details data-bk="${k}" ${S.bk[k] ? 'open' : ''}><summary>${n}${c ? ` <i>${c}</i>` : ''}</summary>${a.map(brs).join('')}</details>`; }).join('')}
 ${S.tab === 'struk' ? '' : pilihTema()}
@@ -1566,13 +1568,13 @@ function lihatL(id) {
   const [g, k] = id.split(':'), kh = k ? {jn:jl, pn:prl, kh:khl, wl:wpl}[g][k] : skl[id] || (id === 'kkl' ? kkl : null), luar = /^rt|^rkr$|^sng$|^kkl$/.test(id), aman = () => baca_(id), zW = map.getBoundsZoom(semuaB);
   if (luar) { const b = id === 'rtp' ? sr() ? CR.reg.b : LUARWP : id === 'kkl' ? kkb : LUARWP, v = map.getBounds(), ada = kh && kh.getLayers().some((q) => q.getBounds ? q.getBounds().intersects(v) : v.contains(q.getLatLng()));
     if (!/^r[tk]|^sng/.test(id) ? !v.pad(.05).contains(b) : sr() ? !ada : map.getZoom() > map.getBoundsZoom(b) + .3) { pas(b, 8, false, aman); pesan('Peta disesuaikan supaya layer ini terlihat.'); } }
-  else if (sr() && map.getZoom() < zW - .7) { pas(semuaB, 10, false, aman); pesan('Peta didekatkan ke WP supaya layer ini terlihat.'); }
+  else if (id !== 'rpr' && sr() && map.getZoom() < zW - .7) { pas(semuaB, 10, false, aman); pesan('Peta didekatkan ke WP supaya layer ini terlihat.'); }
 }
 document.addEventListener('input', (e) => { const t = e.target; if (t.dataset?.kp) { S.kp[t.dataset.kp] = +t.value; gaya(); } else if (t.id === 'ktl') { S.kt = +t.value; map.getPane('tilePane').style.filter = `contrast(${S.kt}%)`; } });
 document.addEventListener('toggle', (e) => { const k = e.target.dataset && e.target.dataset.bk; if (k) S.bk[k] = e.target.open; }, true);
 // Urutan gambar: bidang di bawah, garis di tengah, batas dan titik di atas
 function urut() {
-  depan(wpl.isi || L.layerGroup()); if (tmL) depan(tmL); if (kkl) depan(kkl); ['kjg', 'kkpr'].forEach((k) => skl[k] && depan(skl[k])); KH_URUT.forEach((k) => khl[k] && depan(khl[k])); if (S.bg && bgnL) bgnL.bringToFront();
+  depan(wpl.isi || L.layerGroup()); if (tmL) depan(tmL); if (kkl) depan(kkl); ['rpr'].forEach((k) => skl[k] && depan(skl[k])); KH_URUT.forEach((k) => khl[k] && depan(khl[k])); if (S.bg && bgnL) bgnL.bringToFront();
   const u = Object.keys(JL).reverse(); u.filter((k) => /Lingkungan/.test(k)).forEach((k) => depan(jl[k])); if (wpl.blk) depan(wpl.blk); u.filter((k) => !/Lingkungan/.test(k)).forEach((k) => depan(jl[k])); ['sng', 'rkr', 'rtk', 'rtr', 'rtt', 'jkp'].forEach((k) => skl[k] && depan(skl[k]));
   if (wpl.isi && S.tab === 'struk') wpl.isi.eachLayer((l) => l.setStyle({fillOpacity:S.op / 100 * (adaBidang() || S.ex.zona ? .35 : 1)})); else if (ekoB()) wpl.isi.eachLayer((l) => l.setStyle({fillOpacity:pekat()})); else if (S.ex.swp) wpl.isi.eachLayer((l) => l.setStyle({fillOpacity:.7}));
   if (PD) PR.slice().reverse().forEach(([k]) => prl[k] && depan(prl[k])); ['swp', 'wp'].forEach((k) => wpl[k] && depan(wpl[k]));
@@ -1581,7 +1583,7 @@ function urut() {
   const gs = ['sng', 'rkr', 'rtk', 'rtr', 'rtt', 'jkp'], l = CR[S.cs].l;
   l.filter((k) => !gs.includes(k)).forEach((k) => skl[k] && depan(skl[k]));
   if (S.ex.zona || nyalaA('zona') || tema()) polys.forEach((q) => q.bringToFront()); if (tmL) depan(tmL); if (S.ex.swp || ekoB()) depan(wpl.isi); if (S.ex.kkl) depan(kkl);
-  ['kjg', 'kkpr'].forEach((k) => S.ex[k] && skl[k] && depan(skl[k])); KH_URUT.forEach((k) => khl[k] && depan(khl[k])); if (S.bg && bgnL) bgnL.bringToFront();
+  ['rpr'].forEach((k) => S.ex[k] && skl[k] && depan(skl[k])); KH_URUT.forEach((k) => khl[k] && depan(khl[k])); if (S.bg && bgnL) bgnL.bringToFront();
   if (wpl.blk) depan(wpl.blk); ['wpg', 'kjgG'].forEach((k) => skl[k] && depan(skl[k])); if (wpl.swp) depan(wpl.swp);
   u.forEach((k) => depan(jl[k])); gs.forEach((k) => skl[k] && depan(skl[k])); if (PD) PR.slice().reverse().forEach(([k]) => prl[k] && depan(prl[k])); ['ntra', 'pus', 'rtp'].forEach((k) => skl[k] && depan(skl[k]));
 }
@@ -1590,7 +1592,7 @@ function urut() {
 let SEK = null, skl = {}; const sr = () => S.tab === 'profil' && !!SEK;
 const PTA = [[-.4085, 111.697], [-.2995, 111.807]];
 const CR = {
-  reg:{n:'Lingkup regional', b:[[-.9, 111.02], [.16, 112.36]], l:['sng', 'rkr', 'rtk', 'rtr', 'rtt', 'wpf', 'rtp', 'kota']},
+  reg:{n:'Lingkup regional', b:[[-.86, 111.27], [.2, 112.21]], l:['sng', 'rkr', 'rtk', 'rtr', 'rtt', 'wpf', 'rtp', 'kota']},
   tra:{n:'Jaringan transportasi', b:PTA, l:['wpt', 'alr', 'jkp', 'ntra']},
   kkop:{n:'KKOP Bandara Nanga Pinoh', b:PTA, l:['kkw', 'wpg', 'nkkop']},
   tuj:{n:'Kawasan Perkotaan Nanga Pinoh', b:PTA, l:['wpt', 'alr', 'jkp', 'npin']},
@@ -1625,12 +1627,14 @@ function siapSek(d, pr, r) {
     const tt = (q, t, s, w, u, kn) => [L.circleMarker(q.p, {...o, radius:u, color:'#fff', weight:3, fillColor:w, fillOpacity:1}), nm(q.p, `${t}<small>${s}</small>`, kn, w)];
     skl.pus = gr([...f('ppk').flatMap((q) => tt(q, pd(q).replace('PPK ', ''), 'Pusat pelayanan utama', '#8B1A1A', 13, 'kna')), ...f('spk').flatMap((q) => tt(q, pd(q).replace('SPPK ', ''), 'Sub pusat', '#B8451F', 10, /Sidomulyo/.test(q.n) ? 'kr' : 'kna')), ...f('pl').flatMap((q) => tt(q, pd(q).replace('PL ', ''), 'Lingkungan', '#8A6A00', 7, /Tekelak/.test(q.n) ? 'kr' : 'kna'))]);
   }
+  if (RPR) skl.rpr = gr(RPR.map((q) => pg(q.g, {stroke:false, smoothFactor:.4, fillColor:q.c, fillOpacity:.7})).concat(pg(wp, {fill:false, color:'#10263B', weight:1.6})));
   skl.npin = gr([nm([-.3338, 111.7375], 'Kota lama<small>Tanjung Niaga–Paal</small>', 'kna'), nm([-.331, 111.776], 'Sungai Melawi', 'kna', '#1D5F96'), nm([-.372, 111.727], 'Sungai Pinoh', 'kr', '#1D5F96')]);
   skl.ndesa = gr(M.desa.map((v) => nm(v.p, v.n, 'kcl')));
 }
 function lapisSek() {
-  if (!SEK) return; const on = sr(), l = on ? CR[S.cs].l.filter((k) => !(S.off || {})[k] && !(tema() && ['wpf', 'wpt', 'desa', 'kkw'].includes(k))) : []; $('map').classList.toggle('sekitar', on); $('map').classList.toggle('ekob', ekoB()); $('jcr').hidden = !on; if (on) $('jcr').textContent = CR[S.cs].n;
+  if (!SEK) return; const on = sr(), l = on ? CR[S.cs].l.filter((k) => !(S.off || {})[k] && !((tema() || S.ex.rpr) && ['wpf', 'wpt', 'desa', 'kkw'].includes(k))) : []; $('map').classList.toggle('sekitar', on); $('map').classList.toggle('ekob', ekoB()); $('jcr').hidden = !on; if (on) $('jcr').textContent = CR[S.cs].n;
   Object.entries(skl).forEach(([k, g]) => { const ada = l.includes(k) || !!S.ex[k]; if (ada !== map.hasLayer(g)) ada ? g.addTo(map) : g.remove(); });
+  if (skl.rpr && map.hasLayer(skl.rpr)) skl.rpr.eachLayer((q) => q.options.fill && q.setStyle({fillOpacity:kpk('rpr', 70)}));
 }
 let jedaP = 0;
 // Animasi zoom yang masih berjalan bisa menimpa posisi baru, jadi posisinya dipastikan sekali lagi sesudahnya
@@ -1844,7 +1848,7 @@ const SUMH = {profil:'Buku Rencana RDTR, 2026; RTRW Provinsi Kalimantan Barat 20
   infra:'Buku Rencana RDTR, 2026; RTRW Kabupaten Melawi; RUPTL PLN 2025–2034 (SUTT 150 kV).',
   pola:'SHP pola ruang V7 RDTR, 2026. Intensitas pemanfaatan ruang dari draf Buku Rencana.', prog:'Lampiran IV RDTR, tabel indikasi program, 2026.', pz:'Tabel peraturan zonasi dan tata bangunan, draf Buku Rencana RDTR, 2026.',
   khusus:'Buku Rencana RDTR, 2026. Rawan banjir dan karhutla didigitasi dari gambar peta.', izin:'Tabel ITBX dan KBLI RDTR, 2026. Hasil simulasi bukan izin.'};
-const SUMT = [['Pola ruang, struktur ruang, dan blok', 'SHP penyusunan RDTR V7, 2026. Rancangan.'], ['Jaringan jalan', 'Kolektor primer: Kepmen PU 332/KPTS/M/2025 dan RTRW Kabupaten Melawi. Kolektor sekunder dan lokal: RTRW Kabupaten Melawi. Jalan lingkungan: OpenStreetMap/Overture, RTRW Provinsi 2024–2043, dan analisis RDTR, 2026.'], ['Pusat kota dan jaringan antarkota', 'RTRW Provinsi Kalimantan Barat 2024–2043'], ['KKOP', 'Digambar ulang dari geometri landas pacu Bandar Udara Nanga Pinoh pada peta Buku Rencana'], ['Rawan banjir dan karhutla', 'Digitasi dari gambar peta di Buku Rencana, ketelitian sekitar 10–20 m'], ['Sempadan sungai dan SUTT', 'Dihitung dari SHP RDTR, 2026'], ['Jaringan listrik', 'RUPTL PLN 2025–2034 (SUTT 150 kV) dan RTRW Kabupaten Melawi'], ['Prasarana lain', 'Buku Rencana RDTR, 2026, dan RTRW Kabupaten Melawi'], ['Penduduk, desa, dan luas', 'Buku Rencana RDTR, 2026'], ['Indikasi program', 'Lampiran IV RDTR, 249 sub kegiatan'], ['ITBX, KBLI, intensitas, dan GSB', 'Tabel peraturan zonasi dan tata bangunan, draf Buku Rencana RDTR, 2026'], ['Foto dan ilustrasi', 'Bahan paparan Konsultasi Publik 2'], ['Citra satelit', 'Esri World Imagery (Esri, Maxar, Earthstar Geographics, dan GIS User Community). Cadangan: Sentinel-2 cloudless 2016 oleh EOX, data Copernicus'], ['Peta dasar dan siluet bangunan', '© OpenStreetMap contributors']];
+const SUMT = [['Pola ruang, struktur ruang, dan blok', 'SHP penyusunan RDTR V7, 2026. Rancangan.'], ['Jaringan jalan', 'Kolektor primer: Kepmen PU 332/KPTS/M/2025 dan RTRW Kabupaten Melawi. Kolektor sekunder dan lokal: RTRW Kabupaten Melawi. Jalan lingkungan: OpenStreetMap/Overture, RTRW Provinsi 2024–2043, dan analisis RDTR, 2026.'], ['Pusat kota, jaringan antarkota, dan pola ruang RTRW', 'RTRW Provinsi Kalimantan Barat 2024–2043'], ['KKOP', 'Digambar ulang dari geometri landas pacu Bandar Udara Nanga Pinoh pada peta Buku Rencana'], ['Rawan banjir dan karhutla', 'Digitasi dari gambar peta di Buku Rencana, ketelitian sekitar 10–20 m'], ['Sempadan sungai dan SUTT', 'Dihitung dari SHP RDTR, 2026'], ['Jaringan listrik', 'RUPTL PLN 2025–2034 (SUTT 150 kV) dan RTRW Kabupaten Melawi'], ['Prasarana lain', 'Buku Rencana RDTR, 2026, dan RTRW Kabupaten Melawi'], ['Penduduk, desa, dan luas', 'Buku Rencana RDTR, 2026'], ['Indikasi program', 'Lampiran IV RDTR, 249 sub kegiatan'], ['ITBX, KBLI, intensitas, dan GSB', 'Tabel peraturan zonasi dan tata bangunan, draf Buku Rencana RDTR, 2026'], ['Foto dan ilustrasi', 'Bahan paparan Konsultasi Publik 2'], ['Citra satelit', 'Sentinel-2 cloudless 2016 oleh EOX, data Copernicus'], ['Peta dasar dan siluet bangunan', '© OpenStreetMap contributors']];
 const kakiS = () => `<div class="sbr"><p><b>Sumber:</b> ${SUMU}</p><p><b>Data halaman ini:</b> ${SUMH[S.tab]}</p><button data-a="sumber">Lihat semua sumber data</button></div>`;
 function bukaSumber() { let d = $('dsb'); if (!d) { d = document.createElement('dialog'); d.id = 'dsb'; d.setAttribute('aria-labelledby', 'dsbj'); d.innerHTML = `<div><button class="x" aria-label="Tutup">×</button><h2 id="dsbj">Sumber data</h2><p>${SUMU}</p><table><tbody>${SUMT.map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div>`; document.body.append(d); d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('.x')) d.close(); }); } d.showModal(); d.scrollTop = 0; }
 document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('[data-a=sumber]')) { e.preventDefault(); e.stopPropagation(); bukaSumber(); } }, true);
@@ -2002,10 +2006,10 @@ function ulang() {
 }
 
 // ===== MULAI =====
-let SKD = null, CRT = null, RTR = null;
+let SKD = null, CRT = null, RTR = null, RPR = null;
 async function mulai(awal) {
   let d = window.DATA;
-  if (!d) { const j = (f) => fetch('data/' + f).then((r) => { if (!r.ok) throw f; return r.json(); }); const [zona, itbx, meta, jalan, ketsus, kkop, prasarana, program, wp, atribut, bangunan] = await Promise.all([j('zona.json'), j('itbx.json'), j('meta.json'), j('jalan.json'), j('ketsus.json').catch(() => []), j('kkop.json').catch(() => null), j('prasarana.json').catch(() => null), j('program.json').catch(() => null), j('wp.json').catch(() => null), j('atribut.json').catch(() => null), j('bangunan.json').catch(() => null), j('tema.json').then((q) => { TM = q; }).catch(() => null), j('sekitar.json').then((q) => { SKD = q; }).catch(() => null), j('cerita.json').then((q) => { CRT = q; }).catch(() => null), j('rtrw.json').then((q) => { RTR = q; }).catch(() => null)]); d = {zona, itbx, meta, jalan, ketsus, kkop, prasarana, program, wp, atribut, bangunan}; }
+  if (!d) { const j = (f) => fetch('data/' + f).then((r) => { if (!r.ok) throw f; return r.json(); }); const [zona, itbx, meta, jalan, ketsus, kkop, prasarana, program, wp, atribut, bangunan] = await Promise.all([j('zona.json'), j('itbx.json'), j('meta.json'), j('jalan.json'), j('ketsus.json').catch(() => []), j('kkop.json').catch(() => null), j('prasarana.json').catch(() => null), j('program.json').catch(() => null), j('wp.json').catch(() => null), j('atribut.json').catch(() => null), j('bangunan.json').catch(() => null), j('tema.json').then((q) => { TM = q; }).catch(() => null), j('sekitar.json').then((q) => { SKD = q; }).catch(() => null), j('cerita.json').then((q) => { CRT = q; }).catch(() => null), j('rtrw.json').then((q) => { RTR = q; }).catch(() => null), j('rtrwpr.json').then((q) => { RPR = q; }).catch(() => null)]); d = {zona, itbx, meta, jalan, ketsus, kkop, prasarana, program, wp, atribut, bangunan}; }
   M = d.meta; ITBX = d.itbx; KH_TITIK = M.titik; M.desa.forEach((q) => { q.G = q.g.map((p) => p.map(dec)); }); saringKamus(); ZI = Object.fromEntries(M.zona.map((z, i) => [z[0], i])); M.zona.forEach((z) => S.on[z[0]] = true);
   Z = d.zona.map((z) => { const G = z.g.map((p) => p.map(dec)), a = G.flatMap((p) => p[0]); let bb = [90, 180, -90, -180]; a.forEach(([y, x]) => { bb = [Math.min(bb[0], y), Math.min(bb[1], x), Math.max(bb[2], y), Math.max(bb[3], x)]; }); return {...z, G, bb}; });
   map = L.map('map', {preferCanvas:true, maxBoundsViscosity:1, zoomControl:false, zoomSnap:.25, maxZoom:19, attributionControl:true}); map.attributionControl.setPrefix(false); L.control.zoom({position:'topright', zoomInTitle:'Perbesar', zoomOutTitle:'Perkecil'}).addTo(map); L.control.scale({imperial:false, position:'bottomright'}).addTo(map);
